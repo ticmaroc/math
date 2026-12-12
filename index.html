@@ -247,7 +247,7 @@ for(let a=10;a<=18;a++)for(let b=1;b<=9;b++)if(a-b>=1&&a-b<=9)FACTS.push({type:'
 const PRAISE=["Super !","Bravo !","Incroyable !","Trop fort !","Magnifique !","Champion !"];
 
 class App{
-  constructor(){this.op='add';this.mode='daily';this.active=false;this.locked=false;this.saved=false;this.last='';this.tenVisible=false;this.quitArmed=false;this.interval=null;this.fx=new FX()}
+  constructor(){this.op='mix';this.mode='daily';this.active=false;this.locked=false;this.saved=false;this.last='';this.tenVisible=false;this.quitArmed=false;this.interval=null;this.fx=new FX()}
   init(){const g=store.get('math_arcade_cfg',{});if(g.f)$('fastSel').value=g.f;setMascot('idle');this.updateMenu();this.loadScores();this.loadTrophies();this.setTheme('galaxy',true);this.updateStreak();this.updateStage(false)}
 
   setTheme(t,silent){if(!silent)audio.click();document.body.setAttribute('data-theme',t);
@@ -283,7 +283,7 @@ class App{
   }
 
   genProblem(){
-    const type=(this.op==='mix'||this.mode==='daily')?(Math.random()>.5?'add':'sub'):this.op;
+    const type=this.op==='mix'?(Math.random()>.5?'add':'sub'):this.op;
     const pool=FACTS.filter(f=>f.type===type&&f.key!==this.last),st=store.get('ma_facts',{});
     // plus un calcul est lent/raté, plus il revient souvent
     const w=pool.map(f=>{const x=st[f.key];return x?[10,6,3,1.5,.7][x.box]:10});
